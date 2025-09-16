@@ -18,6 +18,8 @@ package com.baidu.fsg.dlock.processor;
 import com.baidu.fsg.dlock.domain.DLockConfig;
 import com.baidu.fsg.dlock.domain.DLockEntity;
 
+import java.util.List;
+
 /**
  * The distributed lock processor interface for retrieving and updating lock status
  * to persistent system(such as Redis/DB).
@@ -93,4 +95,13 @@ public interface DLockProcessor {
      */
     boolean isLockFree(String uniqueKey);
 
+    /**
+     * Evaluate lua script.
+     *
+     * @param script the script content
+     * @param keys the keys
+     * @param args the args
+     * @return the result of the script
+     */
+    Object eval(String script, List<String> keys, List<String> args);
 }

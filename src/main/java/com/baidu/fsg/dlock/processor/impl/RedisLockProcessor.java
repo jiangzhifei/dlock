@@ -16,6 +16,7 @@
 package com.baidu.fsg.dlock.processor.impl;
 
 import java.util.Arrays;
+import java.util.List;
 
 import javax.annotation.Resource;
 
@@ -200,4 +201,14 @@ public class RedisLockProcessor implements DLockProcessor {
         return locked == null;
     }
 
+    @Override
+    public Object eval(String script, List<String> keys, List<String> args) {
+        try {
+            return jedisClient.eval(script, keys, args);
+        } catch (Exception e) {
+            LOGGER.warn("Exception occurred by eval lua script for keys:" + keys, e);
+            throw new RedisProcessException(
+                    "Exception occurred by eval lua script for keys:" + keys, e);
+        }
+    }
 }
